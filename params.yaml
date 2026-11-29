@@ -1,0 +1,47 @@
+data:
+  raw_train: data/raw/train.csv
+  raw_later: data/raw/later.csv
+  holdout_features: data/raw/holdout_features.csv
+  processed_train: data/processed/train_clean.csv
+  processed_later: data/processed/later_clean.csv
+
+features:
+  numeric:
+    - students_registered
+    - attendance_pct
+    - menu_rating
+    - temp_c
+    - cooked_kg
+    - plate_size_cm
+  categorical:
+    - meal
+    - hostel
+  target: waste_kg
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: MP084-Hostel-Food-Waste
+  registered_model_name: mp084-waste-regressor
+
+model:
+  joblib_path: models/model.joblib
+  random_state: 42
+  val_size: 0.2
+  candidates:
+    ridge:
+      alpha: 1.0
+    random_forest:
+      n_estimators: 200
+      max_depth: 10
+      min_samples_leaf: 2
+    gradient_boosting:
+      n_estimators: 200
+      learning_rate: 0.05
+      max_depth: 4
+
+monitoring:
+  psi_bins: 10
+  retrain_later_split: 0.7
+  promotion_mae_ratio: 0.88
+  holdout_predictions_path: predictions/holdout_predictions.csv
+  findings_path: reports/findings.yaml

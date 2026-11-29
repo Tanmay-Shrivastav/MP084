@@ -1,0 +1,18 @@
+# Raw and processed data (tracked by DVC, never committed to Git)
+data/raw/train.csv
+data/raw/later.csv
+data/processed/
+
+# MLflow local artifacts
+mlruns/
+mlartifacts/
+
+# Python / testing / virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
